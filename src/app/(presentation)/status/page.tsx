@@ -6,8 +6,8 @@ import PageNav from "@/components/sip/PageNav";
 const statuses = [
   {
     label: "Draft",
-    description: "Head Teacher is preparing the SIP. Not yet submitted to the system.",
-    detail: "The school has started filling in the SIP template but has not yet clicked 'Submit'. Only the Head Teacher can see this SIP.",
+    description: "Head of Institution is preparing the SIP. Not yet submitted to the system.",
+    detail: "The school has started filling in the SIP template but has not yet clicked 'Submit'. Only the Head of Institution can see this SIP.",
     dotColor: "bg-gray-400",
     activeRing: "ring-gray-400",
     cardBg: "bg-gray-50 border-gray-200",
@@ -55,7 +55,7 @@ const statuses = [
   {
     label: "Implementation Ongoing",
     description: "School is implementing approved activities and submitting periodic reports.",
-    detail: "The Head Teacher submits progress and financial reports through the system. MoE can monitor utilization in real time.",
+    detail: "The Head of Institution submits progress and financial reports through the system. MoE can monitor utilization in real time.",
     dotColor: "bg-teal-500",
     activeRing: "ring-teal-500",
     cardBg: "bg-teal-50 border-teal-200",

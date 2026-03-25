@@ -2,7 +2,7 @@ import PageNav from "@/components/sip/PageNav";
 
 const roles = [
   {
-    role: "Head Teacher / Principal",
+    role: "Head of Institution",
     color: "bg-purple-50 border-purple-300",
     titleColor: "text-purple-800",
     dotColor: "bg-purple-500",

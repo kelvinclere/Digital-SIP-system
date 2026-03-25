@@ -44,7 +44,7 @@ export default function DashboardPage() {
             [
               { key: "ministry", label: "Ministry / Finance Unit" },
               { key: "scde", label: "Sub-County Director" },
-              { key: "school", label: "Head Teacher" },
+              { key: "school", label: "Head of Institution" },
             ] as { key: "ministry" | "scde" | "school"; label: string }[]
           ).map(({ key, label }) => (
             <button
@@ -90,6 +90,7 @@ export default function DashboardPage() {
           <div className="bg-gray-800 rounded-2xl p-6 mb-6">
             <div className="flex items-center justify-between mb-4">
               <div>
+                <div className="text-xs text-gray-400 mb-0.5 uppercase tracking-wide">My Institution</div>
                 <h3 className="font-bold text-white text-base">Nairobi Primary School</h3>
                 <p className="text-gray-400 text-xs">SIP Reference: SIP-2025-001</p>
               </div>
@@ -112,40 +113,52 @@ export default function DashboardPage() {
         )}
 
         {/* Table */}
-        <div className="bg-gray-800 rounded-2xl overflow-hidden mb-10">
-          <div className="px-6 py-4 border-b border-gray-700 flex items-center justify-between">
-            <h3 className="font-bold text-white text-sm">
-              {view === "ministry" ? "All SIPs – National Overview" : view === "scde" ? "SIPs Assigned to My Sub-County" : "My School's SIPs"}
-            </h3>
-            <span className="text-xs text-gray-400">{mockSIPs.length} records</span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-gray-400 text-xs uppercase border-b border-gray-700">
-                  <th className="px-5 py-3">Reference</th>
-                  <th className="px-5 py-3">School</th>
-                  <th className="px-5 py-3 hidden md:table-cell">County</th>
-                  <th className="px-5 py-3 hidden md:table-cell">Amount (KES)</th>
-                  <th className="px-5 py-3">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {mockSIPs.map((sip) => (
-                  <tr key={sip.ref} className="border-b border-gray-700/50 hover:bg-gray-700/40 transition-colors">
-                    <td className="px-5 py-3 text-blue-400 font-mono text-xs">{sip.ref}</td>
-                    <td className="px-5 py-3 text-white font-medium text-sm">{sip.school}</td>
-                    <td className="px-5 py-3 text-gray-400 text-sm hidden md:table-cell">{sip.county}</td>
-                    <td className="px-5 py-3 text-gray-300 text-sm hidden md:table-cell">{sip.amount.toLocaleString()}</td>
-                    <td className="px-5 py-3">
-                      <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${sip.statusColor}`}>{sip.status}</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        {(() => {
+          const mySchoolRef = "SIP-2025-001";
+          const visibleSIPs = view === "school"
+            ? mockSIPs.filter((s) => s.ref === mySchoolRef)
+            : mockSIPs;
+          return (
+            <div className="bg-gray-800 rounded-2xl overflow-hidden mb-10">
+              <div className="px-6 py-4 border-b border-gray-700 flex items-center justify-between">
+                <h3 className="font-bold text-white text-sm">
+                  {view === "ministry"
+                    ? "All SIPs – National Overview"
+                    : view === "scde"
+                    ? "SIPs Assigned to My Sub-County"
+                    : "My School's SIP"}
+                </h3>
+                <span className="text-xs text-gray-400">{visibleSIPs.length} record{visibleSIPs.length !== 1 ? "s" : ""}</span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="text-left text-gray-400 text-xs uppercase border-b border-gray-700">
+                      <th className="px-5 py-3">Reference</th>
+                      <th className="px-5 py-3">School</th>
+                      <th className="px-5 py-3 hidden md:table-cell">County</th>
+                      <th className="px-5 py-3 hidden md:table-cell">Amount (KES)</th>
+                      <th className="px-5 py-3">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleSIPs.map((sip) => (
+                      <tr key={sip.ref} className="border-b border-gray-700/50 hover:bg-gray-700/40 transition-colors">
+                        <td className="px-5 py-3 text-blue-400 font-mono text-xs">{sip.ref}</td>
+                        <td className="px-5 py-3 text-white font-medium text-sm">{sip.school}</td>
+                        <td className="px-5 py-3 text-gray-400 text-sm hidden md:table-cell">{sip.county}</td>
+                        <td className="px-5 py-3 text-gray-300 text-sm hidden md:table-cell">{sip.amount.toLocaleString()}</td>
+                        <td className="px-5 py-3">
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${sip.statusColor}`}>{sip.status}</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          );
+        })()}
 
         <PageNav current="/dashboard" />
       </div>

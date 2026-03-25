@@ -4,7 +4,7 @@ import { useState } from "react";
 import PageNav from "@/components/sip/PageNav";
 
 const actors = [
-  { name: "Head Teacher", color: "bg-purple-600", short: "HT" },
+  { name: "Head of Institution", color: "bg-purple-600", short: "HoI" },
   { name: "SCDE", color: "bg-blue-600", short: "SCDE" },
   { name: "CDE", color: "bg-green-600", short: "CDE" },
   { name: "Finance Unit", color: "bg-red-600", short: "FU" },
@@ -21,7 +21,7 @@ const steps = [
   {
     id: 1,
     phase: "SIP Preparation & Submission",
-    actor: "Head Teacher",
+    actor: "Head of Institution",
     actorColor: "bg-purple-600",
     borderColor: "border-purple-300",
     bgColor: "bg-purple-50",
@@ -121,7 +121,7 @@ const steps = [
   {
     id: 6,
     phase: "Implementation & Reporting",
-    actor: "Head Teacher / School",
+    actor: "Head of Institution / School",
     actorColor: "bg-teal-600",
     borderColor: "border-teal-300",
     bgColor: "bg-teal-50",

@@ -87,7 +87,7 @@ export default function DemoPage() {
           <span className="text-blue-600 font-semibold text-sm tracking-widest uppercase">Interactive Demo</span>
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2">SIP Submission Form</h1>
           <p className="text-gray-500 mt-3 text-sm">
-            Experience how a Head Teacher fills out and submits the School Improvement Plan.
+            Experience how a Head of Institution fills out and submits the School Improvement Plan.
           </p>
         </div>
 
