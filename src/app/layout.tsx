@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js Template",
-  description: "A minimal Next.js starter template",
+  title: "Digital SIP Workflow – Ministry of Education",
+  description: "School Improvement Plan Digital Workflow Presentation",
 };
 
 export default function RootLayout({
